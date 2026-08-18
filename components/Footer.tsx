@@ -47,7 +47,6 @@ export default function Footer() {
                     サポート
                   </Link>
                 </li>
-                {/* /terms, /privacy は未実装。今回は導線のみ用意し、後日ページを追加する。 */}
                 <li>
                   <Link href="/terms" className="hover:text-accent">
                     利用規約
