@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-primary: #1e293b;
+  --color-accent: #e07a5f;
+  --color-cream: #fdfbf7;
+  --color-charcoal: #191923;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  --font-heading: var(--font-dela-gothic-one), "Dela Gothic One", sans-serif;
+  --font-body: var(--font-noto-sans-jp), "Noto Sans JP", sans-serif;
+
+  --animate-pulse-cta: pulse-cta 2.4s ease-in-out infinite;
+  --animate-bounce-slow: bounce-slow 1.8s ease-in-out infinite;
+  --animate-glitch: glitch 2.4s steps(2, end) infinite;
+
+  @keyframes pulse-cta {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-accent) 0%, transparent);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes glitch {
+    0% {
+      clip-path: inset(0 0 0 0);
+      transform: translate(0, 0);
+    }
+    20% {
+      clip-path: inset(10% 0 60% 0);
+      transform: translate(-2px, 1px);
+    }
+    40% {
+      clip-path: inset(60% 0 5% 0);
+      transform: translate(2px, -1px);
+    }
+    60% {
+      clip-path: inset(30% 0 40% 0);
+      transform: translate(-1px, 0);
+    }
+    80% {
+      clip-path: inset(5% 0 70% 0);
+      transform: translate(1px, 1px);
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+      transform: translate(0, 0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+html[data-theme="dark"] body {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.text-glitch {
+  animation: var(--animate-glitch);
+  text-shadow:
+    2px 0 var(--color-danger),
+    -2px 0 var(--color-accent);
+}
+
+.prison-bars-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-cream) 6%, transparent) 0px,
+    color-mix(in srgb, var(--color-cream) 6%, transparent) 6px,
+    transparent 6px,
+    transparent 64px
+  );
+}
